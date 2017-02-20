@@ -1,10 +1,10 @@
-1. [Python Versions](#versions)
-1. [Python Packages](#packages)
-1. [Installing](#installing)
-1. [Example Scripts](#scripts)
-1. [Managing Packages with](#managing)
-1. [Jupyter (iPython) Notebooks](#notebooks)
-1. [Contributing New Examples](#contributing)
+1. [Python Versions](#versions-of-python-on-the-accre-cluster)
+1. [Python Packages](#checking-installed-packages)
+1. [Installing](#installing-new-packages)
+1. [Example Scripts](#example-scripts)
+1. [Managing Packages with](#managing-packages-with-anaconda)
+1. [Jupyter (iPython) Notebooks](#jupyter-ipython-notebooks)
+1. [Contributing New Examples](#contributing-new-examples)
 
 Python is an interpreted programming language that has become
 increasingly popular in high-performance computing environments because
@@ -12,8 +12,8 @@ it's available with an assortment of numerical and scientific computing
 libraries (NumPy, SciPy, Pandas, etc.), relatively easy to learn, open
 source, and free.
 
-[Versions of Python on the ACCRE Cluster](#versions)
-------------------------------------------
+Versions of Python on the ACCRE Cluster
+----------------------------------------
 
 When a user initially
 logs into the cluster, the system version (Python that comes
@@ -73,8 +73,8 @@ Two distributions of Anaconda, are also available on the cluster:
 Anaconda simplifies managing dependencies and will be discussed in
 Section 4.
 
-[Checking Installed Packages](#packages)
-------------------------------
+Checking Installed Packages
+---------------------------
 
 Each different version
 of Python has its own packages installed into it, so as you are
@@ -444,8 +444,8 @@ multifile (Module)
 *python\_pkginfo.py* will also list any packages/modules you have
 installed locally in your home directory.
 
-[Installing New Packages](#installing)
---------------------------
+Installing New Packages
+--------------------------------------
 
 If you find that a
 particular package you need is missing from one of the Python versions,
@@ -484,7 +484,7 @@ isolate packages and to specific projects and prevents complex
 dependency problems when, for example, you need a different version of a
 package for two different projects.
 
-4. Example Scripts
+Example Scripts
 ------------------
 
 <span style="font-size: 13px; line-height: 1.5;"> Running a Python
@@ -565,8 +565,8 @@ vectorized implementation: 0.68 seconds elapsed
 arrays equal!
 ```
 
-5. Managing Packages with Anaconda
-----------------------------------
+Managing Packages with Anaconda
+-------------------------------
 
 [Anaconda](https://www.continuum.io/downloads) and its package manager
 "conda" aim to simplify package and dependency management. To load
@@ -767,22 +767,20 @@ KeepAlive yes
 ```
 
 Note that your account will be charged based on the length of your job,
-and not the amount of CPU time used by the job. The video below
-demonstrates the Jupyter notebook interface. \[video width="960"
-height="540"
-mp4="http://www.accre.vanderbilt.edu/wp-content/uploads/2015/05/jupyter\_notebook\_no\_audio\_med.mp4"\]\[/video\]
+and not the amount of CPU time used by the job. 
+
 For more tips on using Jupyter notebooks, check out [ACCRE's Python
 repository on
 GitHub](https://github.com/accre/Python/tree/master/intro_to_python "accre-Python-intro_to_python").
  
 
-[Contributing New Examples](#contributing)
-----------------------------
+Contributing New Examples
+-------------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> In order to foster
-collaboration and develop local Python expertise at Vanderbilt, we
-encourage users to submit examples of their own to [ACCRE's Python
+In order to foster collaboration and develop local Python expertise 
+at Vanderbilt, 
+we encourage users to submit examples of their own to [ACCRE's Python
 Github repository](https://github.com/accre/Python). Instructions for
-doing this can be found on [this
-page](http://www.accre.vanderbilt.edu/?page_id=2735). You can also find
-the examples from Sections 4 and 5 in the ACCRE repository.</span>\[C
+doing this can be found on 
+[this page](http://www.accre.vanderbilt.edu/?page_id=2735). You can also find
+the examples from Sections 4 and 5 in the ACCRE repository.
