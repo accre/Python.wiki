@@ -1,10 +1,10 @@
-[1. Python Versions](#versions)
-[2. Python Packages](#packages)
-[3. Installing](#installing)
-[4. Example Scripts](#scripts)
-[5. Managing Packages with](#managing)
-[6. Jupyter (iPython) Notebooks](#notebooks)
-[7. Contributing New Examples](#contribute)
+1. [Python Versions](#versions)
+1. [Python Packages](#packages)
+1. [Installing](#installing)
+1. [Example Scripts](#scripts)
+1. [Managing Packages with](#managing)
+1. [Jupyter (iPython) Notebooks](#notebooks)
+1. [Contributing New Examples](#contributing)
 
 Python is an interpreted programming language that has become
 increasingly popular in high-performance computing environments because
@@ -12,7 +12,7 @@ it's available with an assortment of numerical and scientific computing
 libraries (NumPy, SciPy, Pandas, etc.), relatively easy to learn, open
 source, and free.
 
-[1. Versions of Python on the ACCRE Cluster](#versions)
+[Versions of Python on the ACCRE Cluster](#versions)
 ------------------------------------------
 
 When a user initially
@@ -776,7 +776,7 @@ repository on
 GitHub](https://github.com/accre/Python/tree/master/intro_to_python "accre-Python-intro_to_python").
  
 
-7. Contributing New Examples
+[Contributing New Examples](#contributing)
 ----------------------------
 
 <span style="font-size: 13px; line-height: 1.5;"> In order to foster
