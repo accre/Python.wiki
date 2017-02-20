@@ -1,28 +1,41 @@
-1.  <span style="font-size: medium;">[Python Versions](#versions)</span>
-2.  <span style="font-size: medium;">[Python Packages](#packages)</span>
-3.  <span style="font-size: medium;">[Installing Packages](#installing)</span>
-4.  <span style="font-size: medium;">[Example Scripts](#scripts)</span>
-5.  <span style="font-size: medium;">[Managing Packages with Anaconda](#anaconda)</span>
-6.  <span style="font-size: medium;">[Jupyter (iPython) Notebooks](#notebooks)</span>
-7.  <span style="font-size: medium;">[Contributing New Examples](#contribute)</span>
+[1. Python Versions](#versions)
+[2. Python Packages](#packages)
+[3. Installing](#installing)
+[4. Example Scripts](#scripts)
+[5. Managing Packages with](#managing)
+[6. Jupyter (iPython) Notebooks](#notebooks)
+[7. Contributing New Examples](#contribute)
 
-Python is an interpreted programming language that has become increasingly popular in high-performance computing environments because it's available with an assortment of numerical and scientific computing libraries (NumPy, SciPy, Pandas, etc.), relatively easy to learn, open source, and free.
+Python is an interpreted programming language that has become
+increasingly popular in high-performance computing environments because
+it's available with an assortment of numerical and scientific computing
+libraries (NumPy, SciPy, Pandas, etc.), relatively easy to learn, open
+source, and free.
 
-1. Versions of Python on the ACCRE Cluster
+[1. Versions of Python on the ACCRE Cluster](#versions)
 ------------------------------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> When a user initially logs into the cluster, the system version (Python that comes pre-installed on the operating system) is 2.7.6 and is located in /usr/local/bin:</span>
+When a user initially
+logs into the cluster, the system version (Python that comes
+pre-installed on the operating system) is 2.7.6 and is located in
+`/usr/local/bin`:
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~]$ which python
 /usr/local/bin/python
 [bob@vmps14 ~]$ python --version
 Python 2.7.6
 ```
 
-This version of Python may be sufficient for simple tasks, but it does not include many of the essential numerical libraries cluster users need. ACCRE administrators have hand-compiled multiple other versions of Python that are linked against highly optimized linear algebras like ATLAS and Intel's MKL, and therefore will in general yield better performance (faster execution time). To see a list of installed versions of Python on the cluster, use *pkginfo*:
+This version of Python may be sufficient for simple tasks, but it does
+not include many of the essential numerical libraries cluster users
+need. ACCRE administrators have hand-compiled multiple other versions of
+Python that are linked against highly optimized linear algebras like
+ATLAS and Intel's MKL, and therefore will in general yield better
+performance (faster execution time). To see a list of installed versions
+of Python on the cluster, use `pkginfo`
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~]$ pkginfo | grep "^\s*python"
 python                Python (2.7.2)
 python2               Python (2.7.2)
@@ -34,9 +47,14 @@ python3.4.2           Python (3.4.2)
 python_xnat           python_xnat for NI research (2.7.3)
 ```
 
-Multiple versions of Python 2 and Python 3 are available on the cluster. We encourage users to use the most recent versions of Python 2 (2.7.8) and Python 3 (3.4.2) installed. We also have a version of Python 2.7.8 compiled with Intel compilers and linked against Intel's MKL library, which should yield better performance on our Intel processors. To load a particular version of Python, use *setpkgs*:
+Multiple versions of Python 2 and Python 3 are available on the cluster.
+We encourage users to use the most recent versions of Python 2 (2.7.8)
+and Python 3 (3.4.2) installed. We also have a version of Python 2.7.8
+compiled with Intel compilers and linked against Intel's MKL library,
+which should yield better performance on our Intel processors. To load a
+particular version of Python, use `setpkgs`:
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~]$ setpkgs -a python3.4.2
 [bob@vmps14 ~]$ python --version
 Python 3.4.2
@@ -46,20 +64,24 @@ Python 3.4.2
 
 Two distributions of Anaconda, are also available on the cluster:
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~]$ pkginfo | grep "conda"
                      anaconda2   Anaconda2 Python (2.7.8)
                      anaconda3   Anaconda3 Python (3.5.1)
 ```
 
-Anaconda simplifies managing dependencies and will be discussed in Section 4.
+Anaconda simplifies managing dependencies and will be discussed in
+Section 4.
 
-2. Checking Installed Packages
+[Checking Installed Packages](#packages)
 ------------------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> Each different version of Python has its own packages installed into it, so as you are switching between different versions it is prudent to check the packages that are available. One way to do this is using *pip*:</span>
+Each different version
+of Python has its own packages installed into it, so as you are
+switching between different versions it is prudent to check the packages
+that are available. One way to do this is using `pip`:
 
-``` outline
+``` {.outline}
 [jill@vmps14 ~]$ setpkgs -a python2.7.8
 [jill@vmps14 ~]$ pip freeze | sort
 alignlib-lite==0.2.3
@@ -170,9 +192,13 @@ Werkzeug==0.9.6
 xlwt==0.7.5
 ```
 
-Using *pip* is convenient because it gives you package version information and also lists any packages you have installed locally (in your home directory). Occasionally you may also want to see a list of Python modules, which you can see by using the *python\_pkginfo.py* command:
+Using `pip` is convenient because it gives you package version
+information and also lists any packages you have installed locally (in
+your home directory). Occasionally you may also want to see a list of
+Python modules, which you can see by using the `python\_pkginfo.py`
+command:
 
-``` outline
+``` {.outline}
 [jill@vmps14 ~]$ python_pkginfo.py --type both
 
 For output options type 'python_pkginfo.py -h'
@@ -415,14 +441,26 @@ _multibytecodec (Module)
 multifile (Module)
 ```
 
-*python\_pkginfo.py* will also list any packages/modules you have installed locally in your home directory.
+*python\_pkginfo.py* will also list any packages/modules you have
+installed locally in your home directory.
 
-3. Installing New Packages
+[Installing New Packages](#installing)
 --------------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> If you find that a particular package you need is missing from one of the Python versions, you have a few options. If you believe the package will be widely used by other cluster users, you can [open a helpdesk ticket](http://www.accre.vanderbilt.edu/?page_id=369) and request that we install the package for cluster-wise access. The other option is to install the package yourself into your home directory. There are multiple ways to install Python packages (pip, easy\_install, from source). Just make sure you have the appropriate version of Python (via ***setpkgs -a***) in your environment when perform the installation. To install a package (e.g. a packaged called **word-count**) into your home directory with *pip*:</span>
+If you find that a
+particular package you need is missing from one of the Python versions,
+you have a few options. If you believe the package will be widely used
+by other cluster users, you can [open a helpdesk
+ticket](http://www.accre.vanderbilt.edu/?page_id=369) and request that
+we install the package for cluster-wise access. The other option is to
+install the package yourself into your home directory. There are
+multiple ways to install Python packages (pip, easy\_install, from
+source). Just make sure you have the appropriate version of Python (via
+***setpkgs -a***) in your environment when perform the installation. To
+install a package (e.g. a packaged called **word-count**) into your home
+directory with *pip*:
 
-``` outline
+``` {.outline}
 [jill@vmps14 ~]$ pip install word-count --user
 Collecting word-count
   Downloading word_count-0.1.0-py2.py3-none-any.whl
@@ -436,19 +474,34 @@ word_count.pyc
 word-count==0.1.0
 ```
 
-Alternatively, you can build and install a package from source code into your home directory. See our [FAQ page](http://www.accre.vanderbilt.edu/?page_id=47#python_module_install) for instructions on doing this. Note that it is generally better practice to use Anaconda virtual environments and install new packages into the virtual environment (see instructions below). This helps isolate packages and to specific projects and prevents complex dependency problems when, for example, you need a different version of a package for two different projects.
+Alternatively, you can build and install a package from source code into
+your home directory. See our [FAQ
+page](http://www.accre.vanderbilt.edu/?page_id=47#python_module_install)
+for instructions on doing this. Note that it is generally better
+practice to use Anaconda virtual environments and install new packages
+into the virtual environment (see instructions below). This helps
+isolate packages and to specific projects and prevents complex
+dependency problems when, for example, you need a different version of a
+package for two different projects.
 
 4. Example Scripts
 ------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> Running a Python script within a SLURM job is generally straightforward. Unless you are attempting to run one of Python's multi-processing packages, you will want to request a single task, load the appropriate version of Python from your SLURM script, and then redirect your Python file to the Python interpreter. The following example runs Python 2.7.8 on a simple Python script demonstrating the utility of writing vectorized Python code:</span>
+<span style="font-size: 13px; line-height: 1.5;"> Running a Python
+script within a SLURM job is generally straightforward. Unless you are
+attempting to run one of Python's multi-processing packages, you will
+want to request a single task, load the appropriate version of Python
+from your SLURM script, and then redirect your Python file to the Python
+interpreter. The following example runs Python 2.7.8 on a simple Python
+script demonstrating the utility of writing vectorized Python
+code:</span>
 
-``` outline
+``` {.outline}
 [bob@vmps14 run1]$ ls
 python.slurm  vectorization.py
 ```
 
-``` outline
+``` {.outline}
 [bob@vmps14 run1]$ cat python.slurm 
 #!/bin/bash
 #SBATCH --nodes=1
@@ -462,7 +515,7 @@ setpkgs -a python2.7.8
 python < vectorization.py
 ```
 
-``` outline
+``` {.outline}
 [bob@vmps14 run1]$ cat vectorization.py 
 #!/usr/bin/env python
 #
@@ -493,19 +546,19 @@ if ( np.array_equal(x1,x2) ):
     print "arrays equal!"
 ```
 
-``` outline
+``` {.outline}
 [bob@vmps14 run1]$ sbatch python.slurm 
 Submitted batch job 1832675
 ```
 
 After waiting a few minutes:
 
-``` outline
+``` {.outline}
 [bob@vmps14 run1]$ ls
 python_job_slurm.out  python.slurm  vectorization.py
 ```
 
-``` outline
+``` {.outline}
 [bob@vmps14 run1]$ cat python_job_slurm.out 
 naive implementation: 23.35 seconds elapsed
 vectorized implementation: 0.68 seconds elapsed
@@ -515,21 +568,27 @@ arrays equal!
 5. Managing Packages with Anaconda
 ----------------------------------
 
-[Anaconda](https://www.continuum.io/downloads) and its package manager "conda" aim to simplify package and dependency management. To load Anaconda, simply type
+[Anaconda](https://www.continuum.io/downloads) and its package manager
+"conda" aim to simplify package and dependency management. To load
+Anaconda, simply type
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~] setpkgs -a anaconda3
 ```
 
 or
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~] setpkgs -a anaconda3
 ```
 
-(Note that both versions of Anaconda support installing any available Python version.) Anaconda encapsulates packages into virtual environments; in this way, packages between different projects do not conflict with one another. To create a virtual environment running Python version 3.4:
+(Note that both versions of Anaconda support installing any available
+Python version.) Anaconda encapsulates packages into virtual
+environments; in this way, packages between different projects do not
+conflict with one another. To create a virtual environment running
+Python version 3.4:
 
-``` outline
+``` {.outline}
 $ conda create --name myenvironment python=3.4
 Fetching package metadata .......
 Solving package specifications: ..........
@@ -581,13 +640,13 @@ Linking packages ...
 
 As mentioned in the conda message, to activate the environment, type:
 
-``` outline
+``` {.outline}
 [bob@vmps14 ~] source activate myenvironment
 ```
 
 Then, to view the installed packages:
 
-``` outline
+``` {.outline}
 (myenvironment) [bob@vmps14 ~]$ conda list
 # packages in environment at /home/bob/.conda/envs/myenvironment:
 #
@@ -603,9 +662,13 @@ xz                        5.2.2                         0
 zlib                      1.2.8                         3
 ```
 
-Notice that "(myenvironment)" is prepended to the bash command prompt and that all the required packages for the setting up the environment are shown. New packages can be found using the *conda search* command, and they can be added to the current environment using *conda install*, for example:
+Notice that "(myenvironment)" is prepended to the bash command prompt
+and that all the required packages for the setting up the environment
+are shown. New packages can be found using the *conda search* command,
+and they can be added to the current environment using *conda install*,
+for example:
 
-``` outline
+``` {.outline}
 (myenvironment) [bob@vmps14 ~]$ conda install numpy
 Fetching package metadata .......
 Solving package specifications: ..........
@@ -634,21 +697,33 @@ Linking packages ...
 [      COMPLETE      ]|###############################| 100%
 ```
 
-Executing the code above installed numpy version 1.11.1 for Python 3.4 as well the package it depends on, mkl version 11.3.3. To use *myenvironment* in a batch script, it is necessary to first set the Anaconda package and then activate the environment in the *.slurm* file:
+Executing the code above installed numpy version 1.11.1 for Python 3.4
+as well the package it depends on, mkl version 11.3.3. To use
+*myenvironment* in a batch script, it is necessary to first set the
+Anaconda package and then activate the environment in the *.slurm* file:
 
-``` outline
+``` {.outline}
 setpkgs -a anaconda3
 source activate myenvironment
 ```
 
-Other useful conda commands can be found in the [Conda Cheatsheet](http://conda.pydata.org/docs/_downloads/conda-cheatsheet.pdf).
+Other useful conda commands can be found in the [Conda
+Cheatsheet](http://conda.pydata.org/docs/_downloads/conda-cheatsheet.pdf).
 
 6. Jupyter (iPython) Notebooks
 ------------------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> Jupyter notebooks (formerly iPython notebooks) enable a user to interactively code in Python from a web browser with support for inline plotting, equation editing, among many other things. In general, a cluster environment is used for batch processing rather than interactive processing, however we do allow users to launch notebooks from compute nodes and then do editing on a local machine via a web browser.</span> In order to do this, first submit a batch job with a SLURM script similar to the following:
+<span style="font-size: 13px; line-height: 1.5;"> Jupyter notebooks
+(formerly iPython notebooks) enable a user to interactively code in
+Python from a web browser with support for inline plotting, equation
+editing, among many other things. In general, a cluster environment is
+used for batch processing rather than interactive processing, however we
+do allow users to launch notebooks from compute nodes and then do
+editing on a local machine via a web browser.</span> In order to do
+this, first submit a batch job with a SLURM script similar to the
+following:
 
-``` outline
+``` {.outline}
 #!/bin/bash
 #SBATCH --ntasks=1
 #SBATCH --mem=2G
@@ -658,23 +733,56 @@ setpkgs -a anaconda3
 jupyter notebook --no-browser --ip='*' --port=7777
 ```
 
-Here, a user is requesting four hours of walltime and is using Python 3.4.2. The important line is the last one, where a few important options must be passed to the ipython interpreter. Make sure you include these same options in your SLURM script. If you want to launch multiple iPython notebooks from the same compute node, you would need to use a different port (try incrementing by one). Use *[squeue](http://www.accre.vanderbilt.edu/?page_id=2154#squeue)* to monitor when your job has started. Once it has started, write down the name of the node where it is running, open a Linux terminal/shell on your local machine (lab desktop, laptop, etc.), and enter the following command:
+Here, a user is requesting four hours of walltime and is using Python
+3.4.2. The important line is the last one, where a few important options
+must be passed to the ipython interpreter. Make sure you include these
+same options in your SLURM script. If you want to launch multiple
+iPython notebooks from the same compute node, you would need to use a
+different port (try incrementing by one). Use
+*[squeue](http://www.accre.vanderbilt.edu/?page_id=2154#squeue)* to
+monitor when your job has started. Once it has started, write down the
+name of the node where it is running, open a Linux terminal/shell on
+your local machine (lab desktop, laptop, etc.), and enter the following
+command:
 
-``` outline
+``` {.outline}
 ssh -L 9999:vmp506:7777 vunetid@login.accre.vanderbilt.edu
 ```
 
-Be sure to replace vmp506 with the name of the node where your job is running, and *vunetid* with your VUNetID. This command binds port 9999 on localhost (i.e. your local machine) to port 7777 on vmp506. Finally, point a web browser on your local machine to **localhost:9999** (enter this where you would normally put a URL address), and you should get a Jupyter notebook session in your web browser, where processing within the notebook will take place on the compute node. This ssh session must remain active in order for you to continue accessing the notebook from your local machine. You might consider adding these lines to your ~/.ssh/config file to ensure your ssh session does not time out:
+Be sure to replace vmp506 with the name of the node where your job is
+running, and *vunetid* with your VUNetID. This command binds port 9999
+on localhost (i.e. your local machine) to port 7777 on vmp506. Finally,
+point a web browser on your local machine to **localhost:9999** (enter
+this where you would normally put a URL address), and you should get a
+Jupyter notebook session in your web browser, where processing within
+the notebook will take place on the compute node. This ssh session must
+remain active in order for you to continue accessing the notebook from
+your local machine. You might consider adding these lines to your
+\~/.ssh/config file to ensure your ssh session does not time out:
 
-``` outline
+``` {.outline}
 ServerAliveInterval 60
 TCPKeepAlive yes
 KeepAlive yes
 ```
 
-Note that your account will be charged based on the length of your job, and not the amount of CPU time used by the job. The video below demonstrates the Jupyter notebook interface. \[video width="960" height="540" mp4="http://www.accre.vanderbilt.edu/wp-content/uploads/2015/05/jupyter\_notebook\_no\_audio\_med.mp4"\]\[/video\] For more tips on using Jupyter notebooks, check out [ACCRE's Python repository on GitHub](https://github.com/accre/Python/tree/master/intro_to_python "accre-Python-intro_to_python").  
+Note that your account will be charged based on the length of your job,
+and not the amount of CPU time used by the job. The video below
+demonstrates the Jupyter notebook interface. \[video width="960"
+height="540"
+mp4="http://www.accre.vanderbilt.edu/wp-content/uploads/2015/05/jupyter\_notebook\_no\_audio\_med.mp4"\]\[/video\]
+For more tips on using Jupyter notebooks, check out [ACCRE's Python
+repository on
+GitHub](https://github.com/accre/Python/tree/master/intro_to_python "accre-Python-intro_to_python").
+ 
 
 7. Contributing New Examples
 ----------------------------
 
-<span style="font-size: 13px; line-height: 1.5;"> In order to foster collaboration and develop local Python expertise at Vanderbilt, we encourage users to submit examples of their own to [ACCRE's Python Github repository](https://github.com/accre/Python). Instructions for doing this can be found on [this page](http://www.accre.vanderbilt.edu/?page_id=2735). You can also find the examples from Sections 4 and 5 in the ACCRE repository.</span>
+<span style="font-size: 13px; line-height: 1.5;"> In order to foster
+collaboration and develop local Python expertise at Vanderbilt, we
+encourage users to submit examples of their own to [ACCRE's Python
+Github repository](https://github.com/accre/Python). Instructions for
+doing this can be found on [this
+page](http://www.accre.vanderbilt.edu/?page_id=2735). You can also find
+the examples from Sections 4 and 5 in the ACCRE repository.</span>\[C
