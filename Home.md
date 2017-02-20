@@ -710,7 +710,7 @@ source activate myenvironment
 Other useful conda commands can be found in the [Conda
 Cheatsheet](http://conda.pydata.org/docs/_downloads/conda-cheatsheet.pdf).
 
-6. Jupyter (iPython) Notebooks
+Jupyter (iPython) Notebooks
 ------------------------------
 
 <span style="font-size: 13px; line-height: 1.5;"> Jupyter notebooks
