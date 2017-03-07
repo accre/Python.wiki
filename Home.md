@@ -2,7 +2,7 @@
 1. [Python Packages](#checking-installed-packages)
 1. [Installing](#installing-new-packages)
 1. [Example Scripts](#example-scripts)
-1. [Managing Packages with](#managing-packages-with-anaconda)
+1. [Managing Packages with Anaconda](#managing-packages-with-anaconda)
 1. [Jupyter (iPython) Notebooks](#jupyter-ipython-notebooks)
 1. [Contributing New Examples](#contributing-new-examples)
 
