@@ -733,15 +733,24 @@ setpkgs -a anaconda3
 jupyter notebook --no-browser --ip='*' --port=7777
 ```
 
-Here, a user is requesting four hours of walltime and is using Python
-3.4.2. The important line is the last one, where a few important options
-must be passed to the ipython interpreter. Make sure you include these
+Here, a user is requesting four hours of walltime and is using Anaconda3. 
+The important line is the last one, where a few important options
+must be passed to the jupyter interpreter. Make sure you include these
 same options in your SLURM script. If you want to launch multiple
-iPython notebooks from the same compute node, you would need to use a
+notebooks from the same compute node, you would need to use a
 different port (try incrementing by one). Use
 *[squeue](http://www.accre.vanderbilt.edu/?page_id=2154#squeue)* to
 monitor when your job has started. Once it has started, write down the
-name of the node where it is running, open a Linux terminal/shell on
+name of the node where it is running and open `notebook.out` to see
+the password for this notebook; it should look something like
+
+```
+    Copy/paste this URL into your browser when you connect for the first time,
+            to login with a token:
+                    http://localhost:9999/?token=0gt123481a68b53a92490c64a1712f0e2af696ebe2db
+```
+
+Open a Linux terminal/shell on
 your local machine (lab desktop, laptop, etc.), and enter the following
 command:
 
@@ -752,9 +761,10 @@ ssh -L 9999:vmp506:7777 vunetid@login.accre.vanderbilt.edu
 Be sure to replace vmp506 with the name of the node where your job is
 running, and *vunetid* with your VUNetID. This command binds port 9999
 on localhost (i.e. your local machine) to port 7777 on vmp506. Finally,
-point a web browser on your local machine to **localhost:9999** (enter
+point a web browser on your local machine to `localhost:9999` (enter
 this where you would normally put a URL address), and you should get a
-Jupyter notebook session in your web browser, where processing within
+Jupyter notebook login screen. Enter the token from above, and you'll
+launch a session in your web browser, where processing within
 the notebook will take place on the compute node. This ssh session must
 remain active in order for you to continue accessing the notebook from
 your local machine. You might consider adding these lines to your
